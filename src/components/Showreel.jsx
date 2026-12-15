@@ -1,7 +1,8 @@
 import { usePreferences } from "../context/usePreferences";
 import useReveal from "../hooks/useReveal";
 
-const SHOWREEL_EMBED = "https://www.youtube.com/embed/wvN32IMIaHc?mute=1&playsinline=1&rel=0";
+const SHOWREEL_EMBED =
+  "https://www.youtube.com/embed/wvN32IMIaHc?autoplay=1&mute=1&loop=1&playlist=wvN32IMIaHc&controls=0&modestbranding=1&rel=0&playsinline=1";
 
 export default function Showreel() {
   const { t } = usePreferences();
@@ -24,6 +25,7 @@ export default function Showreel() {
               className="aw-reel-iframe"
               src={SHOWREEL_EMBED}
               title={`${t.aqua.showreel.title} ${t.aqua.showreel.accent}`}
+              tabIndex={-1}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
