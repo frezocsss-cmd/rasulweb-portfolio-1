@@ -1,0 +1,497 @@
+/* Rasulweb — Premium New Year / Winter Edition */
+
+:root {
+  --winter-ink: #102824;
+  --winter-bg: #f1f8f7;
+  --winter-bg-2: #e8f4f4;
+  --winter-border: rgba(148, 197, 202, 0.45);
+  --winter-glow: rgba(108, 190, 197, 0.3);
+  --aqua: #8fd0d5;
+  --aqua-deep: #2c8a92;
+  --aqua-soft: #c4e6e9;
+  --aqua-mist: #e0f3f4;
+  --burgundy: #143f37;
+  --ivory: #dbe5e7;
+  --dark: #10211e;
+  --paper: #f3f9f8;
+  --aw-line: rgba(16, 40, 36, 0.12);
+  --color-cream: #f1f8f7;
+  --color-cream-2: #dcf0f1;
+  --color-card: #ffffff;
+  --color-espresso: #10211e;
+  --color-mocha: #4b6763;
+  --color-champagne: #2c8a92;
+  --color-champagne-ink: #2c8a92;
+  --color-sand: #c4e6e9;
+  --color-hairline: rgba(16, 40, 36, 0.12);
+  --color-espresso-hover: #1b463f;
+
+  --aw-snowflake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2382c1c8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M32 6v52M9.5 19l45 26M54.5 19l-45 26'/%3E%3Cpath d='M32 14l-5-5M32 14l5-5M32 50l-5 5M32 50l5 5M17.5 23l-7-1M17.5 23l-1-7M46.5 41l7 1M46.5 41l1 7M46.5 23l7-1M46.5 23l1-7M17.5 41l-7 1M17.5 41l-1 7'/%3E%3C/g%3E%3C/svg%3E");
+  --aw-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14Z' fill='%23a6d7db'/%3E%3C/svg%3E");
+  --aw-card-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%239fd3d8' fill-opacity='.35'%3E%3Ccircle cx='18' cy='22' r='1'/%3E%3Ccircle cx='72' cy='12' r='.8'/%3E%3Ccircle cx='118' cy='34' r='1.1'/%3E%3Ccircle cx='45' cy='64' r='.7'/%3E%3Ccircle cx='96' cy='78' r='1'/%3E%3Ccircle cx='16' cy='104' r='.8'/%3E%3Ccircle cx='64' cy='122' r='1.1'/%3E%3Ccircle cx='124' cy='112' r='.7'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.6'%3E%3Ccircle cx='34' cy='42' r='.8'/%3E%3Ccircle cx='106' cy='58' r='.7'/%3E%3Ccircle cx='78' cy='96' r='.9'/%3E%3Ccircle cx='28' cy='82' r='.6'/%3E%3Ccircle cx='132' cy='86' r='.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --winter-ink: #eef7f6;
+  --winter-bg: #0b1b19;
+  --winter-bg-2: #102623;
+  --winter-border: rgba(160, 214, 218, 0.2);
+  --winter-glow: rgba(124, 196, 202, 0.18);
+  --aqua: #8fd0d5;
+  --aqua-deep: #63b7bf;
+  --aqua-soft: #bfe4e7;
+  --aqua-mist: #1a3834;
+  --paper: #0b1b19;
+  --aw-line: rgba(196, 229, 232, 0.16);
+  --color-cream: #0b1b19;
+  --color-cream-2: #12302b;
+  --color-card: #17332f;
+  --color-espresso: #eef7f6;
+  --color-mocha: #a6bfbc;
+  --color-champagne: #8fd0d5;
+  --color-champagne-ink: #bfe7e9;
+  --color-sand: #2e544f;
+  --color-hairline: rgba(196, 229, 232, 0.16);
+  --color-espresso-hover: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.64);
+}
+
+body {
+  background: var(--winter-bg);
+}
+
+/* Buttons */
+.aw-btn-primary {
+  background: linear-gradient(120deg, #0f322c, #1c554c 62%, #256b60);
+  box-shadow: 0 18px 40px -20px rgba(9, 43, 38, 0.9);
+}
+.aw-btn-primary:hover {
+  box-shadow:
+    0 22px 52px -22px rgba(44, 138, 146, 0.72),
+    inset 0 0 0 1px rgba(198, 233, 236, 0.16);
+}
+.aw-btn-aqua {
+  background: linear-gradient(120deg, #2f8f96, #9ad5d9);
+  color: #08211f;
+  box-shadow: 0 18px 40px -18px rgba(44, 138, 146, 0.7);
+}
+.aw-btn-glass {
+  border-color: rgba(198, 230, 234, 0.75);
+}
+
+/* Navbar */
+.aw-nav.aw-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(224, 244, 246, 0.56));
+  border-color: rgba(255, 255, 255, 0.84);
+}
+.aw-header[data-scrolled="true"] .aw-nav {
+  background: linear-gradient(135deg, rgba(245, 252, 252, 0.9), rgba(214, 241, 244, 0.78));
+}
+.aw-mobile-menu {
+  background: rgba(241, 248, 247, 0.94);
+}
+
+/* Christmas garland */
+.aw-garland {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: min(1180px, calc(100% - 24px));
+  height: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.aw-header[data-scrolled="true"] .aw-garland {
+  opacity: 0.72;
+}
+.aw-garland-line {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 26px;
+  overflow: visible;
+}
+.aw-garland-line path {
+  animation: aw-garland-shimmer 7s ease-in-out infinite;
+}
+@keyframes aw-garland-shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.95; }
+}
+.aw-orn {
+  position: absolute;
+  top: var(--t);
+  left: var(--p);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: aw-orn-sway 6s ease-in-out infinite;
+}
+.aw-orn:nth-of-type(2n) { animation-delay: -2.4s; }
+.aw-orn:nth-of-type(3n) { animation-delay: -4s; }
+@keyframes aw-orn-sway {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+.aw-orn::before {
+  content: "";
+  width: 1px;
+  height: var(--h);
+  background: linear-gradient(180deg, rgba(176, 220, 224, 0.25), rgba(214, 235, 238, 0.85));
+}
+.aw-orn::after {
+  content: "";
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0 25%, #b8e2e5 55%, #3a8f97 100%);
+  box-shadow: 0 0 6px rgba(160, 220, 226, 0.55);
+}
+.aw-orn--pearl::after {
+  background: radial-gradient(circle at 32% 28%, #ffffff 0 35%, #d9e3e5 62%, #8fa5a8 100%);
+  box-shadow: 0 0 5px rgba(222, 238, 240, 0.45);
+}
+.aw-orn--star::after {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  background: linear-gradient(140deg, #ffffff, #d7f0f2 55%, #8fc9ce);
+  box-shadow: none;
+}
+
+/* Snowfall */
+.aw-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.aw-snowfall i {
+  position: absolute;
+  top: -6vh;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0 55%, rgba(214, 238, 241, 0.75) 100%);
+  opacity: var(--o);
+  animation: aw-snow-fall var(--d) linear var(--dl) infinite;
+  will-change: transform;
+}
+@keyframes aw-snow-fall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(var(--drift), 112vh, 0); }
+}
+
+/* Hero winter atmosphere */
+.aw-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(70% 55% at 78% 14%, rgba(112, 190, 200, 0.38), transparent 62%),
+    radial-gradient(60% 50% at 12% 78%, rgba(196, 228, 232, 0.58), transparent 68%),
+    radial-gradient(45% 35% at 52% 20%, rgba(255, 255, 255, 0.86), transparent 70%),
+    linear-gradient(180deg, #f2faf9, #e8f5f6 52%, var(--paper));
+}
+.aw-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(143, 199, 206, 0.6) 0 1px, transparent 1.7px),
+    var(--aw-snowflake);
+  background-size: 76px 76px, 122px 122px, 30px 30px;
+  background-position: 0 0, 26px 42px, 94% 18%;
+  background-repeat: repeat, repeat, no-repeat;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 62%, transparent 92%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 62%, transparent 92%);
+}
+.aw-hero::after {
+  background: linear-gradient(to bottom, transparent, var(--paper));
+}
+.aw-orb-3 {
+  background: radial-gradient(circle at 30% 25%, #ffffff, #2f7c71 60%, #103b34);
+}
+.aw-orb-4 {
+  background: radial-gradient(circle at 32% 26%, #ffffff, var(--ivory) 55%, #b6c6c9);
+}
+.aw-hero-glow {
+  background: radial-gradient(circle, rgba(126, 198, 204, 0.32), transparent 68%);
+}
+
+/* Marquee */
+.aw-marquee {
+  background: linear-gradient(100deg, #0c2a25, #143f37 45%, #1b5147);
+  color: #e8f4f4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 50px -34px rgba(9, 40, 35, 0.9);
+}
+.aw-marquee::before { background: linear-gradient(90deg, #0c2a25, transparent); }
+.aw-marquee::after { background: linear-gradient(270deg, #1b5147, transparent); }
+.aw-marquee-item::after { background: var(--aqua-soft); }
+
+/* Section surfaces */
+.aw-about { background: linear-gradient(180deg, var(--paper), #edf7f7); }
+.aw-skills { background: linear-gradient(180deg, #edf7f7, var(--paper)); }
+.aw-showreel { background: linear-gradient(180deg, #edf7f7, var(--paper)); }
+.aw-services { background: linear-gradient(180deg, var(--paper), #eaf5f5); }
+.aw-pricing { background: linear-gradient(180deg, var(--paper), #edf7f7); }
+.aw-contact {
+  background:
+    radial-gradient(70% 60% at 15% 15%, rgba(125, 196, 202, 0.36), transparent 65%),
+    radial-gradient(60% 55% at 88% 85%, rgba(202, 232, 236, 0.58), transparent 65%),
+    var(--paper);
+}
+
+/* Snowflake and star decor between sections */
+:is(.aw-skills, .aw-showreel, .aw-services, .aw-pricing, .aw-contact, #additional-services, #process, #faq) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.aw-skills, .aw-showreel, .aw-services, .aw-pricing, .aw-contact, #additional-services, #process, #faq)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: var(--aw-snowflake), var(--aw-snowflake), var(--aw-star), var(--aw-star);
+  background-repeat: no-repeat;
+  background-size: 32px 32px, 22px 22px, 18px 18px, 14px 14px;
+}
+.aw-skills::before { background-position: 93% 12%, 5% 74%, 87% 80%, 12% 16%; }
+.aw-showreel::before { background-position: 5% 10%, 95% 70%, 90% 18%, 13% 86%; }
+.aw-services::before { background-position: 95% 8%, 5% 80%, 8% 20%, 91% 76%; }
+.aw-pricing::before { background-position: 5% 10%, 95% 64%, 92% 14%, 8% 86%; }
+.aw-contact::before { background-position: 93% 12%, 4% 78%, 10% 18%, 90% 84%; }
+#additional-services::before { background-position: 6% 8%, 94% 86%, 92% 12%, 8% 22%; }
+#process::before { background-position: 94% 10%, 5% 82%, 8% 14%, 90% 78%; }
+#faq::before { background-position: 5% 8%, 95% 12%, 92% 82%, 10% 90%; }
+
+/* Dark showcase sections */
+.aw-projects {
+  background: #071b19;
+}
+.aw-projects::before {
+  background:
+    radial-gradient(60% 50% at 8% 18%, rgba(94, 177, 185, 0.22), transparent 70%),
+    radial-gradient(50% 45% at 92% 82%, rgba(37, 99, 88, 0.42), transparent 72%);
+}
+.aw-project-card {
+  border-color: rgba(163, 213, 218, 0.22);
+  background: linear-gradient(155deg, rgba(22, 54, 49, 0.86), rgba(8, 25, 22, 0.88));
+  box-shadow:
+    inset 0 1px 0 rgba(221, 244, 246, 0.16),
+    0 40px 90px -50px rgba(0, 0, 0, 0.9);
+}
+.aw-project-card:hover {
+  border-color: rgba(148, 211, 217, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(221, 244, 246, 0.2),
+    0 34px 80px -42px rgba(56, 153, 162, 0.45);
+}
+.aw-footer {
+  background:
+    radial-gradient(70% 60% at 50% 112%, rgba(75, 151, 144, 0.24), transparent 65%),
+    #081c19;
+  color: rgba(233, 245, 245, 0.72);
+}
+.aw-wordmark {
+  -webkit-text-stroke: 1px rgba(205, 235, 238, 0.42);
+}
+
+/* Frosted code card */
+.aw-code-card {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.88), rgba(218, 240, 242, 0.62));
+  border-color: rgba(190, 225, 229, 0.72);
+  box-shadow: 0 40px 90px -50px rgba(24, 82, 78, 0.55);
+}
+.aw-code-inner {
+  background: #10211e;
+  color: #d9eff0;
+}
+
+/* Cards — snow accumulation + soft snow texture */
+.aw-plan-card::after,
+.aw-service-card::after,
+.aw-add-card::after,
+.aw-contact-card::after,
+.aw-info-card::after,
+.aw-skill-card::after,
+.aw-panel::after,
+.aw-project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 40% at 50% -8%, rgba(255, 255, 255, 0.95), rgba(231, 247, 248, 0.55) 40%, rgba(231, 247, 248, 0) 72%) 50% 0 / 100% 46% no-repeat,
+    var(--aw-card-snow) 0 0 / 140px 140px repeat;
+  opacity: 0.78;
+}
+
+.aw-plan-card > *,
+.aw-service-card > *,
+.aw-add-card > *,
+.aw-panel > *,
+.aw-project-card > * {
+  position: relative;
+  z-index: 1;
+}
+.aw-info-card > * {
+  position: relative;
+  z-index: 1;
+}
+.aw-skill-card > * {
+  z-index: 1;
+}
+.aw-contact-card > * {
+  z-index: 1;
+}
+.aw-contact-card > .aw-copy-btn {
+  z-index: 2;
+}
+
+.aw-project-card::after {
+  background:
+    radial-gradient(130% 42% at 50% -8%, rgba(255, 255, 255, 0.56), rgba(196, 231, 234, 0.14) 42%, transparent 72%) 50% 0 / 100% 46% no-repeat,
+    var(--aw-card-snow) 0 0 / 140px 140px repeat;
+  opacity: 0.55;
+}
+
+/* Icy borders */
+.aw-plan-card { border-color: rgba(180, 222, 226, 0.7); }
+.aw-plan-card--featured { border-color: rgba(112, 183, 190, 0.82); }
+.aw-service-stack .aw-service-card { border-color: rgba(180, 222, 226, 0.7); }
+.aw-add-card.card-surface { border-color: rgba(166, 210, 215, 0.5); }
+.aw-contact-card.aw-glass,
+.aw-info-card.aw-glass,
+.aw-skill-card.aw-glass { border-color: rgba(180, 222, 226, 0.62); }
+.aw-panel { border-color: rgba(180, 222, 226, 0.62); }
+
+/* Hover icy glow */
+.aw-plan-card:hover,
+.aw-service-card:hover,
+.aw-add-card:hover,
+.aw-contact-card:hover,
+.aw-info-card:hover,
+.aw-skill-card:hover,
+.aw-panel:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 30px 70px -42px var(--winter-glow),
+    0 0 0 1px rgba(176, 219, 223, 0.3);
+}
+.aw-add-card { transition: box-shadow 0.45s ease, border-color 0.45s ease, background-color 0.45s ease; }
+
+/* Dark theme — winter green surfaces */
+:root[data-theme="dark"] body {
+  background: #0b1b19;
+}
+:root[data-theme="dark"] .aw-nav.aw-glass {
+  background: linear-gradient(135deg, rgba(17, 42, 38, 0.88), rgba(11, 28, 25, 0.74));
+  border-color: rgba(190, 228, 232, 0.18);
+}
+:root[data-theme="dark"] .aw-header[data-scrolled="true"] .aw-nav {
+  background: linear-gradient(135deg, rgba(15, 38, 34, 0.95), rgba(11, 28, 25, 0.88));
+}
+:root[data-theme="dark"] .aw-mobile-menu {
+  background: rgba(11, 27, 25, 0.95);
+}
+:root[data-theme="dark"] .aw-hero {
+  background:
+    radial-gradient(70% 55% at 78% 14%, rgba(93, 180, 188, 0.2), transparent 62%),
+    radial-gradient(60% 50% at 12% 78%, rgba(60, 120, 118, 0.24), transparent 68%),
+    linear-gradient(180deg, #0b1c1a, #102825 55%, #0b1b19);
+}
+:root[data-theme="dark"] .aw-hero::after {
+  background: linear-gradient(to bottom, transparent, var(--winter-bg));
+}
+:root[data-theme="dark"] .aw-about,
+:root[data-theme="dark"] .aw-skills,
+:root[data-theme="dark"] .aw-showreel,
+:root[data-theme="dark"] .aw-services,
+:root[data-theme="dark"] .aw-pricing,
+:root[data-theme="dark"] .aw-contact {
+  background: linear-gradient(180deg, var(--winter-bg), var(--winter-bg-2) 55%, var(--winter-bg));
+}
+:root[data-theme="dark"] .aw-code-card {
+  background: linear-gradient(140deg, rgba(24, 54, 49, 0.9), rgba(11, 28, 25, 0.78));
+  border-color: rgba(160, 214, 218, 0.2);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.75);
+}
+:root[data-theme="dark"] .aw-code-inner {
+  background: #0c1c19;
+  color: #d2e9e9;
+}
+:root[data-theme="dark"] :is(.aw-plan-card, .aw-service-card, .aw-add-card, .aw-contact-card, .aw-info-card, .aw-skill-card, .aw-panel)::after {
+  opacity: 0.42;
+}
+:root[data-theme="dark"] .aw-plan-card { border-color: rgba(170, 218, 222, 0.22); }
+:root[data-theme="dark"] .aw-plan-card--featured { border-color: rgba(143, 208, 213, 0.5); }
+:root[data-theme="dark"] .aw-service-stack .aw-service-card { border-color: rgba(170, 218, 222, 0.2); }
+:root[data-theme="dark"] .aw-add-card.card-surface,
+:root[data-theme="dark"] .aw-contact-card.aw-glass,
+:root[data-theme="dark"] .aw-info-card.aw-glass,
+:root[data-theme="dark"] .aw-skill-card.aw-glass,
+:root[data-theme="dark"] .aw-panel {
+  border-color: rgba(170, 218, 222, 0.2);
+}
+:root[data-theme="dark"] .aw-plan-card:hover,
+:root[data-theme="dark"] .aw-service-card:hover,
+:root[data-theme="dark"] .aw-add-card:hover,
+:root[data-theme="dark"] .aw-contact-card:hover,
+:root[data-theme="dark"] .aw-info-card:hover,
+:root[data-theme="dark"] .aw-skill-card:hover,
+:root[data-theme="dark"] .aw-panel:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(220, 244, 246, 0.14),
+    0 30px 70px -42px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(143, 208, 213, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .aw-orn:nth-child(2),
+  .aw-orn:nth-child(3),
+  .aw-orn:nth-child(7),
+  .aw-orn:nth-child(8) {
+    display: none;
+  }
+  .aw-garland {
+    width: calc(100% - 18px);
+    height: 28px;
+  }
+  .aw-orn {
+    transform: translateX(-50%) scale(0.88);
+  }
+  .aw-snowfall i:nth-child(n + 19) {
+    display: none;
+  }
+  :is(.aw-skills, .aw-showreel, .aw-services, .aw-pricing, .aw-contact, #additional-services, #process, #faq)::before {
+    opacity: 0.4;
+    background-size: 26px 26px, 18px 18px, 14px 14px, 11px 11px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aw-snowfall {
+    display: none;
+  }
+  .aw-garland-line path,
+  .aw-orn {
+    animation: none !important;
+  }
+}

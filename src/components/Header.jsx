@@ -4,6 +4,16 @@ import { useOrder } from "../context/order";
 import { usePreferences } from "../context/usePreferences";
 import { Moon, Sun } from "./icons";
 
+const garlandOrnaments = [
+  { p: "15%", t: "11px", h: "5px", s: "8px", kind: "ball" },
+  { p: "28%", t: "14px", h: "4px", s: "6px", kind: "star" },
+  { p: "42%", t: "11px", h: "6px", s: "7px", kind: "pearl" },
+  { p: "50%", t: "6px", h: "4px", s: "9px", kind: "star" },
+  { p: "58%", t: "11px", h: "6px", s: "7px", kind: "pearl" },
+  { p: "72%", t: "14px", h: "4px", s: "6px", kind: "star" },
+  { p: "85%", t: "11px", h: "5px", s: "8px", kind: "ball" },
+];
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -84,6 +94,32 @@ export default function Header() {
   return (
     <>
       <header className="aw-header" data-scrolled={scrolled}>
+        <div className="aw-garland" aria-hidden="true">
+          <svg className="aw-garland-line" viewBox="0 0 1200 24" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="awGarlandLine" x1="0" x2="1">
+                <stop offset="0" stopColor="#9fd3d8" stopOpacity="0" />
+                <stop offset="0.18" stopColor="#9fd3d8" />
+                <stop offset="0.5" stopColor="#eef9fa" />
+                <stop offset="0.82" stopColor="#9fd3d8" />
+                <stop offset="1" stopColor="#9fd3d8" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 2 Q300 26 600 6 Q900 26 1200 2"
+              fill="none"
+              stroke="url(#awGarlandLine)"
+              strokeWidth="1"
+            />
+          </svg>
+          {garlandOrnaments.map((item, index) => (
+            <span
+              key={index}
+              className={`aw-orn aw-orn--${item.kind}`}
+              style={{ "--p": item.p, "--t": item.t, "--h": item.h, "--s": item.s }}
+            />
+          ))}
+        </div>
         <div className="aw-nav aw-glass">
           <a href="#home" className="aw-logo" aria-label="rasulweb — home">
             <span className="aw-logo-mark">R</span>

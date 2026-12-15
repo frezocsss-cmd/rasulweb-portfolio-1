@@ -15,6 +15,7 @@ import Projects from "./components/Projects";
 import Services from "./components/Services";
 import Showreel from "./components/Showreel";
 import Skills from "./components/Skills";
+import Snowfall from "./components/Snowfall";
 import TechMarquee from "./components/TechMarquee";
 import { OrderContext } from "./context/order";
 
@@ -56,6 +57,7 @@ export default function App() {
       <div className="grain relative min-h-screen overflow-x-clip bg-cream text-espresso">
         <Background />
         <Cursor />
+        <Snowfall />
         <Header />
         <main className="relative z-10">
           <Hero />
