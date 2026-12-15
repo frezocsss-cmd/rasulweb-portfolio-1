@@ -3,7 +3,7 @@ import { site } from "../config/site";
 import { useOrder } from "../context/order";
 import { usePreferences } from "../context/usePreferences";
 import { telegramOrderLink } from "../utils/telegram";
-import { ArrowUpRight, Check, GitHub, Instagram, Telegram } from "./icons";
+import { ArrowUpRight, Check, Copy, GitHub, Instagram, Phone, Telegram } from "./icons";
 
 export default function Contact() {
   const { openOrder } = useOrder();
@@ -51,9 +51,9 @@ export default function Contact() {
 
   const channels = [
     { key: "telegram", label: t.contact.channels.telegram.name, value: "@rasulweb_uz", copy: "@rasulweb_uz", href: site.telegram, Icon: Telegram },
-    { key: "instagram", label: t.contact.channels.instagram.name, value: "rasulweb.uz", copy: "rasulweb.uz", href: site.instagram, Icon: Instagram },
+    { key: "instagram", label: t.contact.channels.instagram.name, value: "rasulweb", copy: "rasulweb", href: site.instagram, Icon: Instagram },
     { key: "github", label: "GitHub", value: "frezocsss-cmd", copy: site.github, href: site.github, Icon: GitHub },
-    { key: "phone", label: t.aqua.contact.phone, value: site.phone, copy: site.phone, href: site.phoneHref, Icon: ArrowUpRight },
+    { key: "phone", label: t.aqua.contact.phone, value: site.phone, copy: site.phone, href: site.phoneHref, Icon: Phone },
   ];
 
   return (
@@ -81,7 +81,7 @@ export default function Contact() {
                   title={t.aqua.contact.copy}
                   aria-label={`${t.aqua.contact.copy}: ${value}`}
                 >
-                  {copied === key ? <Check className="h-3 w-3" /> : t.aqua.contact.copy.slice(0, 1)}
+                  {copied === key ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
                 <div>
                   <small>{label}</small>

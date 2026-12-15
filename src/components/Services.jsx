@@ -20,21 +20,27 @@ export default function Services() {
           <p className="aw-section-desc">{t.services.description}</p>
         </div>
 
-        <div className="aw-service-grid">
+        <div className="aw-service-stack">
           {services.map((service, i) => (
-            <Reveal key={service.id} delay={(i % 3) * 90} className="h-full">
-              <div className="aw-service-card aw-glass">
-                <div className="aw-service-icon">
-                  <ServiceIcon name={service.icon} className="h-6 w-6" />
+            <div
+              key={service.id}
+              className="aw-service-stack-item"
+              style={{ "--i": i }}
+            >
+              <Reveal delay={30} className="h-full">
+                <div className="aw-service-card aw-glass">
+                  <div className="aw-service-icon">
+                    <ServiceIcon name={service.icon} className="h-6 w-6" />
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <span className="aw-service-more">
+                    {t.common.details}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
-                <h3>{service.title}</h3>
-                <p>{service.desc}</p>
-                <span className="aw-service-more">
-                  {t.common.details}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           ))}
         </div>
 

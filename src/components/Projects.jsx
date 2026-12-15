@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hostOf, previewUrl } from "../config/projects";
 import { usePreferences } from "../context/usePreferences";
 import { localizeProjects } from "../utils/localize";
-import { ArrowUpRight } from "./icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "./icons";
 import useReveal from "../hooks/useReveal";
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -10,13 +10,28 @@ const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const ProjectCard = memo(function ProjectCard({ project, alt, viewSite }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retryTimer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(retryTimer.current), []);
+
+  const onError = () => {
+    if (attempt === 0) {
+      retryTimer.current = window.setTimeout(() => setAttempt(1), 1400);
+    } else {
+      setFailed(true);
+    }
+  };
+
+  const src = `${previewUrl(project.url)}${attempt ? `?retry=${attempt}` : ""}`;
 
   return (
     <article className="aw-project-card">
       <div className="aw-project-media">
         {!failed && (
           <img
-            src={previewUrl(project.url)}
+            key={attempt}
+            src={src}
             alt={alt}
             loading="lazy"
             decoding="async"
@@ -24,7 +39,7 @@ const ProjectCard = memo(function ProjectCard({ project, alt, viewSite }) {
             height="875"
             className={loaded ? "aw-loaded" : ""}
             onLoad={() => setLoaded(true)}
-            onError={() => setFailed(true)}
+            onError={onError}
           />
         )}
         {(!loaded || failed) && (
@@ -193,14 +208,16 @@ export default function Projects() {
           <div className="aw-gallery-foot">
             <div className="aw-gallery-progress" aria-hidden="true"><i /></div>
             <div className="aw-gallery-controls">
-              <button type="button" onClick={() => goTo(-1)} disabled={active === 0} aria-label={t.aqua.projects.prev}>←</button>
+              <button type="button" onClick={() => goTo(-1)} disabled={active === 0} aria-label={t.aqua.projects.prev}>
+                <ArrowLeft className="mx-auto h-4 w-4" />
+              </button>
               <button
                 type="button"
                 onClick={() => goTo(1)}
                 disabled={active === items.length - 1}
                 aria-label={t.aqua.projects.next}
               >
-                →
+                <ArrowRight className="mx-auto h-4 w-4" />
               </button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { FaPlay } from "react-icons/fa6";
 import { usePreferences } from "../context/usePreferences";
 import useReveal from "../hooks/useReveal";
 
@@ -22,7 +23,9 @@ export default function Showreel() {
             <span className="aw-reel-orb one" aria-hidden="true" />
             <span className="aw-reel-orb two" aria-hidden="true" />
             <div className="aw-reel-center">
-              <span className="aw-reel-glyph" aria-hidden="true" />
+              <span className="aw-reel-glyph" aria-hidden="true">
+                <FaPlay />
+              </span>
               <h3>
                 {t.aqua.showreel.title} <em>{t.aqua.showreel.accent}</em>
               </h3>

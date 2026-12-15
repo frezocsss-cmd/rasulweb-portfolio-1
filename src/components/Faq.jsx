@@ -1,7 +1,7 @@
 import { useOrder } from "../context/order";
 import { usePreferences } from "../context/usePreferences";
 import { localizeFaqs } from "../utils/localize";
-import { ArrowRight } from "./icons";
+import { ArrowRight, Plus } from "./icons";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -35,9 +35,7 @@ export default function Faq() {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-espresso">
                   <span>{faq.question}</span>
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline bg-cream-2/60 text-mocha transition-all duration-300 group-open:rotate-45 group-open:border-champagne/50 group-open:text-champagne">
-                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
+                    <Plus className="h-3.5 w-3.5" />
                   </span>
                 </summary>
                 <p className="mt-3 max-w-3xl text-sm leading-relaxed text-mocha">{faq.answer}</p>

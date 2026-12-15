@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="aw-container">
         <div className="aw-footer-top">
           <div>
-            <span className="aw-kicker" style={{ color: "var(--aqua)" }}>{site.url}</span>
+            <span className="aw-kicker" style={{ color: "var(--aqua)" }}>{site.brand}{site.brandAccent}</span>
             <p style={{ maxWidth: 440, marginTop: 14, lineHeight: 1.8, fontSize: 13 }}>
               {t.site.footerDescription}
             </p>
@@ -41,11 +41,11 @@ export default function Footer() {
         </div>
 
         <div className="aw-wordmark" aria-hidden="true">
-          {site.brand}<em>{site.brandTld}</em>
+          {site.brand}<em>{site.brandAccent}</em>
         </div>
 
         <div className="aw-footer-bottom">
-          <span>© {year} {site.brand}{site.brandTld}. {t.site.rights}</span>
+          <span>© {year} {site.brand}{site.brandAccent}. {t.site.rights}</span>
           <span>{t.site.available}</span>
           <button
             type="button"

@@ -1,6 +1,6 @@
 export const site = {
-  brand: "RASULWEB",
-  brandTld: ".UZ",
+  brand: "rasul",
+  brandAccent: "web",
   url: "https://www.rasulweb.uz/",
   telegram: "https://t.me/rasulweb_uz",
   telegramChannel: "https://t.me/rasulweb_uz",

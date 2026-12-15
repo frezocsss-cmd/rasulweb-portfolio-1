@@ -1,13 +1,13 @@
 const en = {
   seo: {
-    title: "Website Development — Rasulweb.uz | Services & Monthly Plans",
+    title: "Website Development — Rasulweb | Services & Monthly Plans",
     description:
-      "Rasulweb.uz — modern website development for businesses in Uzbekistan, Kazakhstan and Russia: landing pages, online stores, Telegram bots, admin panels and Supabase integration. Monthly maintenance plans available.",
+      "Rasulweb — modern website development for businesses in Uzbekistan, Kazakhstan and Russia: landing pages, online stores, Telegram bots, admin panels and Supabase integration. Monthly maintenance plans available.",
     locale: "en_US",
   },
   site: {
-    brand: "RASULWEB",
-    brandTld: ".UZ",
+    brand: "rasul",
+    brandAccent: "web",
     owner: "Rasul Ravshanbekov",
     location: "Uzbekistan",
     nav: {
@@ -81,7 +81,7 @@ const en = {
     titleTail: "",
     description:
       "Websites built for real businesses and working in practice. Each one is based on modern design, responsive structure and ease of use.",
-    previewAlt: "{name} — {category} website example (Rasulweb.uz work)",
+    previewAlt: "{name} — {category} website example (Rasulweb work)",
     items: {
       "01": {
         category: "E-commerce",
@@ -116,6 +116,31 @@ const en = {
         category: "Web Platform",
         description:
           "A modern content platform presenting articles and content in a comfortable reading experience.",
+      },
+      "08": {
+        category: "Business website",
+        description:
+          "A modern, fast and responsive presentation website for a business on every device.",
+      },
+      "09": {
+        category: "EdTech Dashboard",
+        description:
+          "A modern management dashboard with login, statistics and analytics for education.",
+      },
+      "10": {
+        category: "Restaurant & Cafe",
+        description:
+          "A cafe brand website with an appetizing menu and a modern visual presentation.",
+      },
+      "11": {
+        category: "Sport & Booking",
+        description:
+          "A modern billiard club interface with service presentation and easy navigation.",
+      },
+      "12": {
+        category: "Web Platform",
+        description:
+          "A premium web platform presenting a company's services and capabilities.",
       },
     },
   },
@@ -201,7 +226,7 @@ const en = {
           "Up to 2 small changes per month",
         ],
       },
-      business: {
+      pro: {
         tagline: "For online stores and an active business.",
         summary: "Online catalog, Telegram order integration and regular maintenance.",
         features: [
@@ -213,11 +238,11 @@ const en = {
           "Fast support via Telegram",
         ],
       },
-      premium: {
+      business: {
         tagline: "For a business that wants to keep growing its website.",
         summary: "A complete digital system, custom web application and dedicated admin panel.",
         features: [
-          "Everything in BUSINESS",
+          "Everything in PRO",
           "Up to 10 content changes",
           "SEO optimization",
           "Analytics control",
@@ -228,14 +253,14 @@ const en = {
       },
     },
     message: {
-      title: "🗓️ MONTHLY SERVICE PLAN",
-      plan: "📦 Plan",
-      price: "💰 Price",
-      description: "📝 Plan description",
-      features: "✅ INCLUDED IN THE PLAN",
+      title: "MONTHLY SERVICE PLAN",
+      plan: "Plan",
+      price: "Price",
+      description: "Plan description",
+      features: "INCLUDED IN THE PLAN",
       inquiry: "I would like to subscribe to this plan.",
-      date: "📅 Date",
-      footer: "Rasulweb.uz — Monthly service",
+      date: "Date",
+      footer: "Rasulweb — Monthly service",
       none: "—",
     },
   },
@@ -341,7 +366,7 @@ const en = {
       price: {
         question: "How much does a website cost?",
         answer:
-          "Monthly plans: START — 200 000 UZS, BUSINESS — 350 000 UZS and PREMIUM — 600 000 UZS. Every plan includes technical support, updates and ongoing maintenance.",
+          "Monthly plans: START — $55, PRO — $100 and BUSINESS — $165. Every plan includes technical support, updates and ongoing maintenance.",
       },
       timeline: {
         question: "How long does website development take?",
@@ -436,7 +461,7 @@ const en = {
       "Telegram opened and the message is ready. Send the prepared message in Telegram — then the request reaches me. The message is not sent automatically; you confirm it.",
     orderText: "Order text",
     copy: "Copy message",
-    copied: "Copied ✓",
+    copied: "Copied",
     openTelegram: "Open Telegram",
     firstName: "First name",
     lastName: "Last name",
@@ -476,16 +501,16 @@ const en = {
       other: "Other",
     },
     message: {
-      title: "🛍️ NEW WEBSITE ORDER",
-      client: "👤 Client",
-      phone: "📞 Phone",
-      siteType: "🌐 Website type",
-      package: "📦 Package",
-      packagePrice: "💰 Package price",
-      requirements: "✅ PACKAGE REQUIREMENTS",
-      extra: "📝 ADDITIONAL REQUIREMENTS",
-      date: "📅 Order date",
-      footer: "Rasulweb.uz — Website Development",
+      title: "NEW WEBSITE ORDER",
+      client: "Client",
+      phone: "Phone",
+      siteType: "Website type",
+      package: "Package",
+      packagePrice: "Package price",
+      requirements: "PACKAGE REQUIREMENTS",
+      extra: "ADDITIONAL REQUIREMENTS",
+      date: "Order date",
+      footer: "Rasulweb — Website Development",
       none: "—",
     },
   },

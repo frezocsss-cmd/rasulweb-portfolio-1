@@ -1,4 +1,4 @@
-/* Aqua Splash / Liquid Glass — Rasulweb.uz premium redesign */
+/* Aqua Splash / Liquid Glass — Rasulweb premium redesign */
 :root {
   --aqua: #85ced1;
   --aqua-deep: #4fa9ae;
@@ -512,23 +512,25 @@ body {
   overflow: hidden;
   border-radius: 8px;
   background:
-    radial-gradient(100% 80% at 85% 5%, rgba(133, 206, 209, 0.55), transparent 60%),
+    radial-gradient(100% 80% at 85% 5%, rgba(133, 206, 209, 0.4), transparent 60%),
     linear-gradient(135deg, #f8f6f1, #dceeee);
-  padding: clamp(14px, 3vw, 28px);
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  container-type: inline-size;
 }
 .aw-screen-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(33, 30, 29, 0.1);
+  gap: 0.8cqw;
+  flex: 0 0 auto;
+  margin: 0 2.6cqw;
+  padding: 2.1cqw 0 1.5cqw;
+  border-bottom: 1px solid rgba(33, 30, 29, 0.08);
 }
 .aw-screen-bar i {
-  width: 7px;
-  height: 7px;
+  width: 1.15cqw;
+  height: 1.15cqw;
   border-radius: 50%;
   background: var(--aqua-deep);
   opacity: 0.7;
@@ -538,7 +540,7 @@ body {
 .aw-screen-bar span {
   margin-left: auto;
   font-family: "Manrope", sans-serif;
-  font-size: 9px;
+  font-size: 1.5cqw;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #54615e;
@@ -722,11 +724,12 @@ body {
   white-space: nowrap;
 }
 .aw-marquee-item::after {
-  content: "✦";
-  font-family: "Manrope", sans-serif;
-  font-size: 12px;
-  font-style: normal;
-  color: var(--aqua);
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aqua);
 }
 
 /* Section headings */
@@ -878,7 +881,15 @@ body {
   transition: opacity 0.4s ease;
 }
 .aw-skill-card:hover::before { opacity: 1; }
-.aw-skill-grid .aw-skill-card { opacity: 0; transform: translateY(18px); }
+.aw-skill-grid .aw-skill-card {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  transition:
+    opacity 0.75s var(--aw-ease) var(--d, 0ms),
+    transform 0.75s var(--aw-ease) var(--d, 0ms),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
 .aw-skill-grid.aw-in .aw-skill-card { opacity: 1; transform: none; }
 .aw-skill-card:hover {
   border-color: rgba(79, 169, 174, 0.55);
@@ -1109,6 +1120,8 @@ body {
   gap: 8px;
 }
 .aw-gallery-controls button {
+  display: grid;
+  place-items: center;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -1172,14 +1185,11 @@ body {
   backdrop-filter: blur(18px);
   box-shadow: inset 0 1px 0 #fff, 0 20px 45px -20px rgba(33, 75, 78, 0.6);
 }
-.aw-reel-glyph::after {
-  content: "";
-  width: 0;
-  height: 0;
-  margin-left: 5px;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-  border-left: 17px solid var(--dark);
+.aw-reel-glyph svg {
+  width: clamp(20px, 3vw, 30px);
+  height: clamp(20px, 3vw, 30px);
+  margin-left: 4px;
+  color: var(--dark);
 }
 .aw-reel-center h3 {
   margin: 0;
@@ -2160,4 +2170,519 @@ body {
   background: rgba(31, 44, 43, 0.8);
   border-color: rgba(191, 231, 232, 0.18);
   color: #eef6f5;
+}
+
+/* Brand accent wordmark */
+.aw-logo-text span { color: var(--aqua-deep); }
+
+/* Hero CRM dashboard mockup */
+.aw-crm {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 18.5cqw minmax(0, 1fr);
+  overflow: hidden;
+  font-family: "Manrope", sans-serif;
+  background: rgba(255, 255, 255, 0.35);
+}
+.aw-crm-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  min-width: 0;
+  padding: 2.2cqw 1.6cqw;
+  color: #e8f3f1;
+  background: linear-gradient(180deg, rgba(33, 30, 29, 0.95), rgba(27, 46, 44, 0.97));
+}
+.aw-crm-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+}
+.aw-crm-logo {
+  display: grid;
+  place-items: center;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 0.9cqw;
+  background: linear-gradient(140deg, var(--aqua), var(--aqua-deep));
+  color: #fff;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7cqw;
+  font-weight: 600;
+}
+.aw-crm-brand b {
+  font-size: 1.45cqw;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.aw-crm-brand b span { color: var(--aqua); }
+.aw-crm-nav {
+  display: grid;
+  gap: 0.5cqw;
+}
+.aw-crm-nav span {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  padding: 0.85cqw 1cqw;
+  border-radius: 1.1cqw;
+  color: rgba(232, 245, 243, 0.62);
+  font-size: 1.3cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.aw-crm-nav span[data-active="true"] {
+  background: rgba(133, 206, 209, 0.18);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(133, 206, 209, 0.28);
+}
+.aw-crm-ic {
+  width: 1.7cqw;
+  height: 1.7cqw;
+  flex-shrink: 0;
+}
+.aw-crm-user {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  margin-top: auto;
+  padding-top: 1.4cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.aw-crm-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--aqua), var(--aqua-deep));
+  color: #fff;
+  font-size: 1.1cqw;
+  font-weight: 800;
+}
+.aw-crm-user b { display: block; font-size: 1.25cqw; }
+.aw-crm-user small { display: block; font-size: 1cqw; color: rgba(232, 245, 243, 0.55); }
+.aw-crm-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  min-width: 0;
+  padding: 1.8cqw 2.2cqw 2cqw;
+  overflow: hidden;
+}
+.aw-crm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5cqw;
+}
+.aw-crm-head small {
+  display: block;
+  font-size: 1.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c8b87;
+}
+.aw-crm-head h4 {
+  margin: 0.15cqw 0 0;
+  font-size: 2.25cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+.aw-crm-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+.aw-crm-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.75cqw 1.3cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(33, 30, 29, 0.08);
+  font-size: 1.2cqw;
+  color: #7c8b87;
+}
+.aw-crm-bell {
+  display: grid;
+  place-items: center;
+  width: 2.9cqw;
+  height: 2.9cqw;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(33, 30, 29, 0.08);
+  color: #43514e;
+}
+.aw-crm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1cqw;
+}
+.aw-crm-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+  min-width: 0;
+  padding: 1.1cqw;
+  border-radius: 1.4cqw;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1.4cqw 2.6cqw -1.8cqw rgba(33, 75, 78, 0.35);
+}
+.aw-crm-stat-ic {
+  display: grid;
+  place-items: center;
+  width: 2.7cqw;
+  height: 2.7cqw;
+  flex-shrink: 0;
+  border-radius: 0.85cqw;
+  background: var(--aqua-mist);
+  color: var(--aqua-deep);
+}
+.aw-crm-stat small {
+  display: block;
+  font-size: 1.05cqw;
+  font-weight: 600;
+  color: #7c8b87;
+}
+.aw-crm-stat b {
+  display: inline-block;
+  font-size: 1.85cqw;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.15;
+}
+.aw-crm-stat em {
+  display: block;
+  font-style: normal;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  color: #22865f;
+}
+.aw-crm-charts {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.1cqw;
+}
+.aw-crm-chart,
+.aw-crm-table,
+.aw-crm-orders {
+  min-width: 0;
+  min-height: 0;
+  padding: 1.2cqw;
+  border-radius: 1.4cqw;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1.4cqw 2.6cqw -1.8cqw rgba(33, 75, 78, 0.3);
+}
+.aw-crm-chart {
+  display: flex;
+  flex-direction: column;
+}
+.aw-crm-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  margin-bottom: 0.7cqw;
+}
+.aw-crm-chart-head b {
+  font-size: 1.35cqw;
+  font-weight: 800;
+  color: var(--dark);
+}
+.aw-crm-chart-head span {
+  font-size: 1.05cqw;
+  font-weight: 600;
+  color: #7c8b87;
+}
+.aw-crm-chart--line svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+.aw-crm-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4cqw;
+}
+.aw-crm-axis span {
+  font-size: 0.95cqw;
+  color: #8b9995;
+}
+.aw-crm-chart--pie {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 1.1cqw;
+  align-items: center;
+}
+.aw-crm-chart--pie .aw-crm-chart-head {
+  grid-column: 1 / -1;
+  margin-bottom: 0.2cqw;
+}
+.aw-crm-donut {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  background: conic-gradient(var(--aqua-deep) 0 62%, var(--aqua) 62% 86%, var(--burgundy) 86% 100%);
+}
+.aw-crm-donut::before {
+  content: "";
+  position: absolute;
+  inset: 1.3cqw;
+  border-radius: 50%;
+  background: #fbfefd;
+}
+.aw-crm-donut span {
+  position: relative;
+  font-size: 1.2cqw;
+  font-weight: 800;
+  color: var(--dark);
+}
+.aw-crm-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35cqw;
+}
+.aw-crm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+  font-size: 1.05cqw;
+  color: #56615d;
+}
+.aw-crm-legend i {
+  width: 0.8cqw;
+  height: 0.8cqw;
+  border-radius: 50%;
+  background: var(--aqua-deep);
+}
+.aw-crm-legend i[data-c="1"] { background: var(--aqua); }
+.aw-crm-legend i[data-c="2"] { background: var(--burgundy); }
+.aw-crm-legend b { margin-left: auto; color: var(--dark); }
+.aw-crm-bottom {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.1cqw;
+}
+.aw-crm-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.aw-crm-table th {
+  padding: 0 0 0.5cqw;
+  text-align: left;
+  font-size: 0.95cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b9995;
+}
+.aw-crm-table td {
+  padding: 0.42cqw 0;
+  border-top: 1px solid rgba(33, 30, 29, 0.06);
+  font-size: 1.15cqw;
+  font-weight: 600;
+  color: #3f4f4b;
+  white-space: nowrap;
+}
+.aw-crm-mini-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 2cqw;
+  height: 2cqw;
+  margin-right: 0.55cqw;
+  border-radius: 50%;
+  background: var(--aqua-mist);
+  color: var(--aqua-deep);
+  font-size: 0.95cqw;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.aw-crm-pill {
+  display: inline-block;
+  padding: 0.25cqw 0.7cqw;
+  border-radius: 999px;
+  font-size: 0.95cqw;
+  font-weight: 700;
+  background: rgba(47, 158, 111, 0.14);
+  color: #22865f;
+}
+.aw-crm-pill[data-status="pending"] {
+  background: rgba(217, 119, 6, 0.15);
+  color: #b45309;
+}
+.aw-crm-orders ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6cqw;
+}
+.aw-crm-orders li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  padding-bottom: 0.55cqw;
+  border-bottom: 1px solid rgba(33, 30, 29, 0.06);
+}
+.aw-crm-orders li:last-child { border-bottom: 0; padding-bottom: 0; }
+.aw-crm-orders li b {
+  display: block;
+  font-size: 1.15cqw;
+  color: var(--dark);
+}
+.aw-crm-orders li small {
+  display: block;
+  font-size: 0.95cqw;
+  color: #8b9995;
+}
+.aw-crm-orders li > div:last-child { text-align: right; }
+
+/* Services — scroll stacking */
+.aw-service-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.2vw, 34px);
+  padding-bottom: 8px;
+}
+.aw-service-stack-item {
+  position: sticky;
+  top: calc(92px + var(--i, 0) * 16px);
+}
+.aw-service-stack .aw-service-card {
+  min-height: clamp(210px, 24vw, 250px);
+  background: linear-gradient(150deg, #ffffff, #e9f6f6);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 30px 70px -44px rgba(33, 75, 78, 0.55), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  will-change: transform;
+}
+:root[data-theme="dark"] .aw-service-stack .aw-service-card {
+  background: linear-gradient(150deg, #1f2c2b, #141b1b);
+  border-color: rgba(191, 231, 232, 0.16);
+}
+
+/* Pricing — carousel track used as grid on desktop */
+@media (min-width: 768px) {
+  .aw-plan-carousel {
+    max-width: 1160px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .aw-plan-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+    align-items: stretch;
+    transform: none !important;
+  }
+  .aw-plan-slide {
+    min-width: 0;
+    display: flex;
+  }
+  .aw-plan-slide:nth-child(n + 4) { display: none; }
+  .aw-plan-slide .aw-plan-card { width: 100%; }
+  .aw-plan-nav { display: none; }
+}
+
+@media (max-width: 767px) {
+  .aw-plan-carousel {
+    max-width: 560px;
+    margin: -6px auto -20px;
+    padding: 6px 2px 20px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .aw-plan-track {
+    display: flex;
+    width: 100%;
+    will-change: transform;
+  }
+  .aw-plan-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 0 2px;
+    box-sizing: border-box;
+  }
+  .aw-plan-slide .aw-plan-card { height: 100%; }
+  .aw-plan-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .aw-plan-nav button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(79, 169, 174, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--aqua-deep);
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s var(--aw-ease);
+  }
+  .aw-plan-nav button:hover { background: #fff; transform: translateY(-2px); }
+  .aw-plan-nav button:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 3px; }
+  .aw-plan-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .aw-plan-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(33, 30, 29, 0.16);
+    transition: width 0.35s var(--aw-ease), background 0.35s ease;
+  }
+  .aw-plan-dots span[data-active="true"] {
+    width: 20px;
+    background: var(--aqua-deep);
+  }
+  :root[data-theme="dark"] .aw-plan-nav button {
+    background: rgba(31, 44, 43, 0.85);
+    border-color: rgba(133, 206, 209, 0.35);
+    color: var(--aqua);
+  }
+  :root[data-theme="dark"] .aw-plan-dots span { background: rgba(255, 255, 255, 0.18); }
+  :root[data-theme="dark"] .aw-plan-dots span[data-active="true"] { background: var(--aqua); }
+  
+  }
+
+/* Additional services — scroll focus effect */
+.aw-additional { overflow-x: clip; }
+.aw-add-card { will-change: transform, opacity; }
+
+@media (max-width: 640px) {
+  .aw-service-stack { gap: 14px; }
+  .aw-service-stack-item { top: calc(74px + var(--i, 0) * 10px); }
+  .aw-service-stack .aw-service-card { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-service-stack-item { position: relative; top: auto; }
+  .aw-add-card { transform: none !important; opacity: 1 !important; }
+  .aw-skill-grid .aw-skill-card { opacity: 1 !important; transform: none !important; }
+  .aw-plan-track { transition: none !important; }
 }

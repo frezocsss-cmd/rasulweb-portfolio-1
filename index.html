@@ -6,10 +6,10 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Rasulweb.uz — Rasul Ravshanbekov | Frontend Developer</title>
+    <title>Rasulweb — Rasul Ravshanbekov | Frontend Developer</title>
     <meta
       name="description"
-      content="Rasulweb.uz — Rasul Ravshanbekov, frontend dasturchi. Zamonaviy, tezkor va interaktiv veb-saytlar: landing page, biznes sayti, internet do'kon, Telegram bot va admin panel."
+      content="Rasulweb — Rasul Ravshanbekov, frontend dasturchi. Zamonaviy, tezkor va interaktiv veb-saytlar: landing page, biznes sayti, internet do'kon, Telegram bot va admin panel."
     />
     <meta
       name="keywords"
@@ -22,9 +22,7 @@
         try {
           var storedTheme = localStorage.getItem("rasulweb-theme");
           var storedLang = localStorage.getItem("rasulweb-language");
-          var dark =
-            storedTheme === "dark" ||
-            (!storedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var dark = storedTheme === "dark";
           var root = document.documentElement;
           root.dataset.theme = dark ? "dark" : "light";
           root.classList.toggle("dark", dark);
@@ -51,11 +49,11 @@
     <meta name="googlebot" content="index, follow" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Rasulweb.uz" />
-    <meta property="og:title" content="Web sayt yaratish — Rasulweb.uz | Xizmatlar va tariflar $100 dan" />
+    <meta property="og:site_name" content="Rasulweb" />
+    <meta property="og:title" content="Web sayt yaratish — Rasulweb | Xizmatlar va tariflar $55 dan" />
     <meta
       property="og:description"
-      content="Landing page, biznes sayti, internet do'kon, Telegram bot va admin panel. O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web yechimlar. Narxlar $100 dan."
+      content="Landing page, biznes sayti, internet do'kon, Telegram bot va admin panel. O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web yechimlar. Narxlar $55 dan."
     />
     <meta property="og:url" content="https://www.rasulweb.uz/" />
     <meta property="og:locale" content="uz_UZ" />
@@ -64,16 +62,16 @@
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rasulweb.uz — web sayt yaratish studiyasi" />
+    <meta property="og:image:alt" content="Rasulweb — web sayt yaratish studiyasi" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Web sayt yaratish — Rasulweb.uz | Xizmatlar va tariflar $100 dan" />
+    <meta name="twitter:title" content="Web sayt yaratish — Rasulweb | Xizmatlar va tariflar $55 dan" />
     <meta
       name="twitter:description"
-      content="O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web sayt yaratish: landing page, internet do'kon, Telegram bot va admin panel. Narxlar $100 dan."
+      content="O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web sayt yaratish: landing page, internet do'kon, Telegram bot va admin panel. Narxlar $55 dan."
     />
     <meta name="twitter:image" content="https://www.rasulweb.uz/og-image.svg" />
-    <meta name="twitter:image:alt" content="Rasulweb.uz — web sayt yaratish studiyasi" />
+    <meta name="twitter:image:alt" content="Rasulweb — web sayt yaratish studiyasi" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,7 +88,7 @@
             "@type": "WebSite",
             "@id": "https://www.rasulweb.uz/#website",
             "url": "https://www.rasulweb.uz/",
-            "name": "Rasulweb.uz",
+            "name": "Rasulweb",
             "description": "O'zbekiston, Qozog'iston, Rossiya va xalqaro bizneslar uchun zamonaviy web sayt yaratish xizmati.",
             "inLanguage": "uz",
             "publisher": { "@id": "https://www.rasulweb.uz/#person" }
@@ -99,7 +97,7 @@
             "@type": "WebPage",
             "@id": "https://www.rasulweb.uz/#webpage",
             "url": "https://www.rasulweb.uz/",
-            "name": "Web sayt yaratish — Rasulweb.uz | Xizmatlar va tariflar $100 dan",
+            "name": "Web sayt yaratish — Rasulweb | Xizmatlar va tariflar $55 dan",
             "description": "Landing page, biznes sayti, internet do'kon, Telegram bot, admin panel va Supabase integratsiyasi. O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web yechimlar.",
             "isPartOf": { "@id": "https://www.rasulweb.uz/#website" },
             "about": { "@id": "https://www.rasulweb.uz/#person" },
@@ -113,7 +111,7 @@
             "contentUrl": "https://www.rasulweb.uz/og-image.svg",
             "width": 1200,
             "height": 630,
-            "caption": "Rasulweb.uz — biznes uchun web sayt yaratish"
+            "caption": "Rasulweb — biznes uchun web sayt yaratish"
           },
           {
             "@type": "Person",
@@ -161,7 +159,7 @@
           {
             "@type": "ProfessionalService",
             "@id": "https://www.rasulweb.uz/#service",
-            "name": "Rasulweb.uz — Web sayt yaratish",
+            "name": "Rasulweb — Web sayt yaratish",
             "image": "https://www.rasulweb.uz/og-image.svg",
             "url": "https://www.rasulweb.uz/",
             "provider": { "@id": "https://www.rasulweb.uz/#person" },
@@ -252,7 +250,7 @@
                 "name": "Sayt yaratish qancha turadi?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Landing page $100 dan, ko'p sahifali biznes sayti $200 dan, PRO SYSTEM esa $350 dan boshlanadi. Yakuniy narx loyiha qamrovi, dizayn murakkabligi va integratsiyalarga qarab belgilanadi."
+                  "text": "Oylik tariflar START $55, PRO $100 va BUSINESS $165 dan boshlanadi. Yakuniy narx loyiha qamrovi, dizayn murakkabligi va integratsiyalarga qarab belgilanadi."
                 }
               },
               {

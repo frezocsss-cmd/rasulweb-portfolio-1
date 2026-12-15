@@ -85,10 +85,10 @@ export default function Header() {
     <>
       <header className="aw-header" data-scrolled={scrolled}>
         <div className="aw-nav aw-glass">
-          <a href="#home" className="aw-logo" aria-label="Rasulweb.uz — home">
+          <a href="#home" className="aw-logo" aria-label="rasulweb — home">
             <span className="aw-logo-mark">R</span>
             <span className="aw-logo-text">
-              {site.brand}<span>{site.brandTld}</span>
+              {site.brand}<span>{site.brandAccent}</span>
             </span>
           </a>
 

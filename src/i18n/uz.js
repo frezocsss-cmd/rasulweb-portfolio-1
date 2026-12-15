@@ -1,13 +1,13 @@
 const uz = {
   seo: {
-    title: "Web sayt yaratish — Rasulweb.uz | Xizmatlar va oylik tariflar",
+    title: "Web sayt yaratish — Rasulweb | Xizmatlar va oylik tariflar",
     description:
-      "Rasulweb.uz — O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web sayt yaratish: landing page, internet do'kon, Telegram bot, admin panel va Supabase integratsiyasi. Oylik xizmat tariflari mavjud.",
+      "Rasulweb — O'zbekiston, Qozog'iston va Rossiya bizneslari uchun zamonaviy web sayt yaratish: landing page, internet do'kon, Telegram bot, admin panel va Supabase integratsiyasi. Oylik xizmat tariflari mavjud.",
     locale: "uz_UZ",
   },
   site: {
-    brand: "RASULWEB",
-    brandTld: ".UZ",
+    brand: "rasul",
+    brandAccent: "web",
     owner: "Rasul Ravshanbekov",
     location: "O'zbekiston",
     nav: {
@@ -81,7 +81,7 @@ const uz = {
     titleTail: "",
     description:
       "Real bizneslar uchun yaratilgan va amalda ishlayotgan web saytlar. Har biri zamonaviy dizayn, responsive tuzilma va qulay foydalanishga asoslangan.",
-    previewAlt: "{name} — {category} web sayti namunasi (Rasulweb.uz ishi)",
+    previewAlt: "{name} — {category} web sayti namunasi (Rasulweb ishi)",
     items: {
       "01": {
         category: "E-commerce",
@@ -117,6 +117,31 @@ const uz = {
         category: "Web Platform",
         description:
           "Maqola va kontentni qulay o'qish tajribasi bilan taqdim etuvchi zamonaviy kontent platformasi.",
+      },
+      "08": {
+        category: "Biznes sayt",
+        description:
+          "Biznes uchun zamonaviy, tezkor va mobil qurilmalarga moslashgan taqdimot sayti.",
+      },
+      "09": {
+        category: "EdTech Dashboard",
+        description:
+          "Ta'lim muassasalari uchun login, statistika va boshqaruv paneliga ega zamonaviy dashboard.",
+      },
+      "10": {
+        category: "Restoran & Cafe",
+        description:
+          "Kafe brendi uchun ishtahani ochuvchi menyu va zamonaviy vizual taqdimotga ega sayt.",
+      },
+      "11": {
+        category: "Sport & Booking",
+        description:
+          "Bilyard klubi uchun zamonaviy interfeys, xizmatlar taqdimoti va qulay navigatsiya.",
+      },
+      "12": {
+        category: "Web Platform",
+        description:
+          "Kompaniya xizmatlari va imkoniyatlarini taqdim etuvchi premium veb-platforma.",
       },
     },
   },
@@ -202,7 +227,7 @@ const uz = {
           "Oyiga 2 tagacha kichik o'zgartirish",
         ],
       },
-      business: {
+      pro: {
         tagline: "Internet-do'konlar va faol biznes uchun.",
         summary: "Onlayn katalog, Telegram buyurtma integratsiyasi va muntazam texnik xizmat.",
         features: [
@@ -214,11 +239,11 @@ const uz = {
           "Telegram orqali tezkor yordam",
         ],
       },
-      premium: {
+      business: {
         tagline: "Saytini doimiy rivojlantirishni istagan biznes uchun.",
         summary: "To'liq raqamli tizim, maxsus web-ilova va alohida admin panel.",
         features: [
-          "BUSINESS tarifining barcha imkoniyatlari",
+          "PRO tarifining barcha imkoniyatlari",
           "10 tagacha kontent o'zgartirish",
           "SEO optimizatsiya",
           "Analytics nazorati",
@@ -229,14 +254,14 @@ const uz = {
       },
     },
     message: {
-      title: "🗓️ OYLIK XIZMAT TARIFI",
-      plan: "📦 Tarif",
-      price: "💰 Narx",
-      description: "📝 Tarif tavsifi",
-      features: "✅ TARIFGA KIRADI",
+      title: "OYLIK XIZMAT TARIFI",
+      plan: "Tarif",
+      price: "Narx",
+      description: "Tarif tavsifi",
+      features: "TARIFGA KIRADI",
       inquiry: "Ushbu tarifga obuna bo'lmoqchiman.",
-      date: "📅 Sana",
-      footer: "Rasulweb.uz — Oylik xizmat",
+      date: "Sana",
+      footer: "Rasulweb — Oylik xizmat",
       none: "—",
     },
   },
@@ -342,7 +367,7 @@ const uz = {
       price: {
         question: "Sayt yaratish qancha turadi?",
         answer:
-          "Oylik tariflar START — 200 000 UZS, BUSINESS — 350 000 UZS va PREMIUM — 600 000 UZS. Har bir tarif texnik yordam, yangilanishlar va doimiy xizmatni o'z ichiga oladi.",
+          "Oylik tariflar START — $55, PRO — $100 va BUSINESS — $165. Har bir tarif texnik yordam, yangilanishlar va doimiy xizmatni o'z ichiga oladi.",
       },
       timeline: {
         question: "Sayt yaratish qancha vaqt oladi?",
@@ -437,7 +462,7 @@ const uz = {
       "Telegram ochildi va xabar tayyorlandi. Telegram oynasida tayyor xabarni yuboring — shundan keyin buyurtma menga yetib keladi. Xabar avtomatik yuborilmadi, uni siz tasdiqlaysiz.",
     orderText: "Buyurtma matni",
     copy: "Xabarni nusxalash",
-    copied: "Nusxalandi ✓",
+    copied: "Nusxalandi",
     openTelegram: "Telegramni ochish",
     firstName: "Ism",
     lastName: "Familiya",
@@ -477,16 +502,16 @@ const uz = {
       other: "Boshqa",
     },
     message: {
-      title: "🛍️ YANGI SAYT BUYURTMASI",
-      client: "👤 Mijoz",
-      phone: "📞 Telefon",
-      siteType: "🌐 Sayt turi",
-      package: "📦 Paket",
-      packagePrice: "💰 Paket narxi",
-      requirements: "✅ PAKET TALABLARI",
-      extra: "📝 QO'SHIMCHA TALABLAR",
-      date: "📅 Buyurtma sanasi",
-      footer: "Rasulweb.uz — Web sayt yaratish",
+      title: "YANGI SAYT BUYURTMASI",
+      client: "Mijoz",
+      phone: "Telefon",
+      siteType: "Sayt turi",
+      package: "Paket",
+      packagePrice: "Paket narxi",
+      requirements: "PAKET TALABLARI",
+      extra: "QO'SHIMCHA TALABLAR",
+      date: "Buyurtma sanasi",
+      footer: "Rasulweb — Web sayt yaratish",
       none: "—",
     },
   },

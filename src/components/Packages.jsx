@@ -1,8 +1,9 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "../config/site";
 import { usePreferences } from "../context/usePreferences";
 import { localizePackages } from "../utils/localize";
 import { buildMonthlyPlanMessage, telegramOrderLink } from "../utils/telegram";
-import { ArrowRight, Check, Sparkle, Telegram } from "./icons";
+import { ArrowLeft, ArrowRight, Check, Sparkle, Telegram } from "./icons";
 import Reveal from "./Reveal";
 
 function PlanCard({ plan, index, t, format }) {
@@ -72,6 +73,125 @@ function PlanCard({ plan, index, t, format }) {
   );
 }
 
+function PlanCarousel({ plans, t, format }) {
+  const count = plans.length;
+  const proIndex = Math.max(
+    plans.findIndex((plan) => plan.recommended),
+    0
+  );
+  const slides = [...plans, ...plans, ...plans];
+  const [pos, setPos] = useState(count + proIndex);
+  const [animate, setAnimate] = useState(true);
+  const [drag, setDrag] = useState(0);
+  const touch = useRef({ active: false, startX: 0, startY: 0, locked: null });
+  const dragRef = useRef(0);
+  const posRef = useRef(pos);
+  posRef.current = pos;
+
+  const activeIndex = ((pos % count) + count) % count;
+
+  useEffect(() => {
+    if (animate) return;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [animate]);
+
+  const step = useCallback(
+    (direction) => {
+      if (!animate) return;
+      setDrag(0);
+      setPos((current) => current + direction);
+    },
+    [animate]
+  );
+
+  const onTransitionEnd = (event) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    if (posRef.current >= count * 2) {
+      setAnimate(false);
+      setPos((current) => current - count);
+    } else if (posRef.current < count) {
+      setAnimate(false);
+      setPos((current) => current + count);
+    }
+  };
+
+  const onTouchStart = (event) => {
+    const point = event.touches[0];
+    touch.current = { active: true, startX: point.clientX, startY: point.clientY, locked: null };
+    dragRef.current = 0;
+    setAnimate(false);
+  };
+
+  const onTouchMove = (event) => {
+    if (!touch.current.active) return;
+    const point = event.touches[0];
+    const dx = point.clientX - touch.current.startX;
+    const dy = point.clientY - touch.current.startY;
+    if (touch.current.locked === null) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      touch.current.locked = Math.abs(dx) > Math.abs(dy);
+    }
+    if (!touch.current.locked) return;
+    dragRef.current = dx;
+    setDrag(dx);
+  };
+
+  const finishTouch = () => {
+    if (!touch.current.active) return;
+    touch.current.active = false;
+    const dx = dragRef.current;
+    dragRef.current = 0;
+    setDrag(0);
+    setAnimate(true);
+    if (dx <= -44) step(1);
+    else if (dx >= 44) step(-1);
+  };
+
+  return (
+    <div className="aw-plan-carousel">
+      <div
+        className="aw-plan-track"
+        style={{
+          transform: `translate3d(calc(${-pos * 100}% + ${drag}px), 0, 0)`,
+          transition: animate ? "transform 0.55s var(--aw-ease)" : "none",
+        }}
+        onTransitionEnd={onTransitionEnd}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={finishTouch}
+        onTouchCancel={finishTouch}
+      >
+        {slides.map((plan, index) => (
+          <div className="aw-plan-slide" key={`${plan.id}-${index}`}>
+            <PlanCard plan={plan} index={plans.indexOf(plan)} t={t} format={format} />
+          </div>
+        ))}
+      </div>
+
+      <div className="aw-plan-nav">
+        <button type="button" onClick={() => step(-1)} aria-label={t.aqua.projects.prev}>
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <div className="aw-plan-dots" aria-hidden="true">
+          {plans.map((plan, index) => (
+            <span key={plan.id} data-active={index === activeIndex} />
+          ))}
+        </div>
+        <button type="button" onClick={() => step(1)} aria-label={t.aqua.projects.next}>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Packages() {
   const { t, format } = usePreferences();
   const plans = localizePackages(t);
@@ -91,13 +211,7 @@ export default function Packages() {
           </div>
         </Reveal>
 
-        <div className="aw-plan-grid">
-          {plans.map((plan, i) => (
-            <Reveal key={plan.id} delay={i * 110} className="h-full">
-              <PlanCard plan={plan} index={i} t={t} format={format} />
-            </Reveal>
-          ))}
-        </div>
+        <PlanCarousel plans={plans} t={t} format={format} />
 
         <div className="aw-pricing-panels">
           <Reveal delay={180}>
