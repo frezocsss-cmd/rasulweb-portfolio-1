@@ -13,8 +13,9 @@
 
 ## Aloqa
 - Telegram: https://t.me/rasulweb_uz
+- Telegram kanal: https://t.me/devbyrasul
 - Buyurtma: https://t.me/rasulwebuz
-- Instagram: https://www.instagram.com/rasulweb.uz/
+- Instagram: https://www.instagram.com/rsbecv/
 
 ## Texnologiyalar
 React, JavaScript, Tailwind CSS, Supabase, Telegram Bot API, responsive dizayn, SEO.

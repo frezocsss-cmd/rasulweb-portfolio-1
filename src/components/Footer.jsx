@@ -9,7 +9,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   const socials = [
-    { name: "Telegram", href: site.telegram, Icon: Telegram },
+    { name: t.contact.channels.telegram.name, href: site.telegram, Icon: Telegram },
+    { name: t.contact.channels.channel.name, href: site.telegramChannel, Icon: Telegram },
     { name: "Instagram", href: site.instagram, Icon: Instagram },
     { name: "GitHub", href: site.github, Icon: GitHub },
   ];
@@ -33,7 +34,7 @@ export default function Footer() {
           </div>
           <div className="aw-footer-socials">
             {socials.map(({ name, href, Icon }) => (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}>
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>
                 <Icon className="h-4 w-4" />
               </a>
             ))}

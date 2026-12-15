@@ -13,7 +13,7 @@ export default function PersonalBrand() {
     location: t.personal.locationValue,
     education: t.personal.educationValue,
     portfolio: "https://rasulweb.uz/",
-    instagram: "https://www.instagram.com/rasul_ravshanbekov/",
+    instagram: "https://www.instagram.com/rsbecv/",
     github: "https://github.com/frezocsss-cmd",
     phone: "+998938271902",
   };

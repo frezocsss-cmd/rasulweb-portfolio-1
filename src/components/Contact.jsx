@@ -51,7 +51,8 @@ export default function Contact() {
 
   const channels = [
     { key: "telegram", label: t.contact.channels.telegram.name, value: "@rasulweb_uz", copy: "@rasulweb_uz", href: site.telegram, Icon: Telegram },
-    { key: "instagram", label: t.contact.channels.instagram.name, value: "rasulweb", copy: "rasulweb", href: site.instagram, Icon: Instagram },
+    { key: "channel", label: t.contact.channels.channel.name, value: "@devbyrasul", copy: "@devbyrasul", href: site.telegramChannel, Icon: Telegram },
+    { key: "instagram", label: t.contact.channels.instagram.name, value: "rsbecv", copy: "rsbecv", href: site.instagram, Icon: Instagram },
     { key: "github", label: "GitHub", value: "frezocsss-cmd", copy: site.github, href: site.github, Icon: GitHub },
     { key: "phone", label: t.aqua.contact.phone, value: site.phone, copy: site.phone, href: site.phoneHref, Icon: Phone },
   ];
