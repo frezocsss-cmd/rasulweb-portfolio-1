@@ -1,111 +1,134 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "../config/site";
 import { useOrder } from "../context/order";
 import { usePreferences } from "../context/usePreferences";
-import { ArrowUpRight, Instagram, Telegram } from "./icons";
-import Reveal from "./Reveal";
+import { telegramOrderLink } from "../utils/telegram";
+import { ArrowUpRight, Check, GitHub, Instagram, Telegram } from "./icons";
 
 export default function Contact() {
   const { openOrder } = useOrder();
   const { t } = usePreferences();
+  const [copied, setCopied] = useState(null);
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const timer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = useCallback(async (key, value) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = value;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        document.execCommand("copy");
+        field.remove();
+      }
+      setCopied(key);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(null), 1800);
+    } catch {
+      /* clipboard unavailable — links remain usable */
+    }
+  }, []);
+
+  const submit = useCallback(
+    (event) => {
+      event.preventDefault();
+      const trimmedName = name.trim();
+      const trimmedMessage = message.trim();
+      if (!trimmedName || !trimmedMessage) return;
+      const text = `${t.aqua.contact.write} — ${trimmedName}\n\n${trimmedMessage}`;
+      window.open(telegramOrderLink(text, site.orderUsername), "_blank", "noopener,noreferrer");
+    },
+    [name, message, t.aqua.contact.write]
+  );
 
   const channels = [
-    {
-      name: t.contact.channels.telegram.name,
-      handle: "@rasulweb_uz",
-      href: site.telegram,
-      icon: Telegram,
-      desc: t.contact.channels.telegram.desc,
-    },
-    {
-      name: t.contact.channels.channel.name,
-      handle: "@rasulweb_uz",
-      href: site.telegramChannel,
-      icon: Telegram,
-      desc: t.contact.channels.channel.desc,
-    },
-    {
-      name: t.contact.channels.instagram.name,
-      handle: "rasulweb.uz",
-      href: site.instagram,
-      icon: Instagram,
-      desc: t.contact.channels.instagram.desc,
-    },
+    { key: "telegram", label: t.contact.channels.telegram.name, value: "@rasulweb_uz", copy: "@rasulweb_uz", href: site.telegram, Icon: Telegram },
+    { key: "instagram", label: t.contact.channels.instagram.name, value: "rasulweb.uz", copy: "rasulweb.uz", href: site.instagram, Icon: Instagram },
+    { key: "github", label: "GitHub", value: "frezocsss-cmd", copy: site.github, href: site.github, Icon: GitHub },
+    { key: "phone", label: t.aqua.contact.phone, value: site.phone, copy: site.phone, href: site.phoneHref, Icon: ArrowUpRight },
   ];
 
   return (
-    <section id="contact" className="relative z-10 px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
-      <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-hairline bg-gradient-to-b from-cream-2/80 via-card to-card px-5 py-12 sm:rounded-[2rem] sm:px-14 sm:py-20">
-            <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-champagne/25 blur-[120px]" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent" />
+    <section id="contact" className="aw-section aw-contact">
+      <span className="aw-contact-orb one" aria-hidden="true" />
+      <span className="aw-contact-orb two" aria-hidden="true" />
+      <div className="aw-container aw-contact-grid">
+        <div>
+          <span className="aw-kicker">{t.contact.kicker}</span>
+          <h2 className="aw-contact-title">
+            {t.contact.titleLead} <em className="aw-italic">{t.contact.titleAccent}</em>
+            {t.contact.titleTail}
+          </h2>
+          <p className="aw-contact-desc">{t.contact.description}</p>
+        </div>
 
-            <div className="relative mx-auto max-w-3xl text-center">
-              <div className="mb-5 flex items-center justify-center gap-3">
-                <span className="h-px w-8 bg-champagne/70" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne">
-                  {t.contact.kicker}
-                </span>
-                <span className="h-px w-8 bg-champagne/70" />
-              </div>
-
-              <h2 className="text-[clamp(1.6rem,5.6vw,3rem)] font-extrabold leading-[1.12] tracking-tight text-espresso">
-                {t.contact.titleLead}{" "}
-                <span className="text-serif-italic font-medium text-champagne">{t.contact.titleAccent}</span>
-                {t.contact.titleTail}
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-mocha sm:text-base">
-                {t.contact.description}
-              </p>
-
-              <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <a
-                  href={site.telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-espresso px-7 py-3.5 text-sm font-semibold text-cream shadow-[0_20px_50px_-22px_rgba(52,45,39,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-espresso-hover"
-                >
-                  <Telegram className="h-5 w-5" />
-                  {t.contact.channels.telegram.name}
-                </a>
+        <div>
+          <div className="aw-contact-cards">
+            {channels.map(({ key, label, value, copy: copyValue, href, Icon }) => (
+              <div className="aw-contact-card aw-glass" key={key}>
                 <button
                   type="button"
-                  onClick={() => openOrder()}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-card/70 px-7 py-3.5 text-sm font-medium text-espresso backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-champagne/60 hover:bg-cream-2"
+                  className="aw-copy-btn"
+                  onClick={() => copy(key, copyValue)}
+                  title={t.aqua.contact.copy}
+                  aria-label={`${t.aqua.contact.copy}: ${value}`}
                 >
-                  {t.common.sendRequest}
-                  <ArrowUpRight className="h-4 w-4" />
+                  {copied === key ? <Check className="h-3 w-3" /> : t.aqua.contact.copy.slice(0, 1)}
                 </button>
+                <div>
+                  <small>{label}</small>
+                  <strong>
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+                      <Icon className="mr-2 inline-block h-4 w-4 align-[-2px]" />
+                      {value}
+                    </a>
+                  </strong>
+                </div>
+                <small>{copied === key ? t.aqua.contact.copied : t.aqua.contact.copy}</small>
               </div>
-            </div>
-
-            <div className="relative mt-12 grid gap-4 sm:grid-cols-3">
-              {channels.map((ch) => {
-                const Icon = ch.icon;
-                return (
-                  <a
-                    key={ch.name}
-                    href={ch.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-hairline bg-card/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/50 hover:bg-card"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hairline bg-cream-2/60 text-espresso transition-colors duration-300 group-hover:border-champagne/60 group-hover:text-champagne">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-espresso">{ch.name}</span>
-                      <span className="block truncate text-xs text-mocha">{ch.handle}</span>
-                      <span className="block text-[11px] text-mocha">{ch.desc}</span>
-                    </span>
-                    <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-mocha transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne" />
-                  </a>
-                );
-              })}
-            </div>
+            ))}
           </div>
-        </Reveal>
+
+          <form className="aw-contact-form aw-glass" onSubmit={submit}>
+            <h3>{t.aqua.contact.write}</h3>
+            <label className="aw-field">
+              <span>{t.order.firstName}</span>
+              <input
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder={t.order.firstNamePlaceholder}
+                required
+              />
+            </label>
+            <label className="aw-field">
+              <span>{t.order.extraLabel}</span>
+              <textarea
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder={t.order.extraPlaceholder}
+                required
+              />
+            </label>
+            <p className="aw-form-note">{t.aqua.contact.formNote}</p>
+            <button type="submit" className="aw-btn aw-btn-aqua">
+              {t.aqua.contact.write}
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </form>
+
+          <button type="button" className="aw-btn aw-btn-glass" style={{ marginTop: 14 }} onClick={openOrder}>
+            {t.common.sendRequest}
+          </button>
+        </div>
       </div>
     </section>
   );

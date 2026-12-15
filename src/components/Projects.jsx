@@ -1,74 +1,19 @@
-import { useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hostOf, previewUrl } from "../config/projects";
 import { usePreferences } from "../context/usePreferences";
-import useTilt from "../hooks/useTilt";
-import { ArrowUpRight } from "./icons";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 import { localizeProjects } from "../utils/localize";
+import { ArrowUpRight } from "./icons";
+import useReveal from "../hooks/useReveal";
 
-function Mockup({ project }) {
-  return (
-    <div className="absolute inset-0 flex flex-col bg-cream-2/70 p-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-5 w-5 rounded-md" style={{ background: project.accent }} />
-          <span className="h-2 w-20 rounded-full bg-espresso/20" />
-        </div>
-        <div className="flex gap-2">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="h-1.5 w-8 rounded-full bg-espresso/10" />
-          ))}
-        </div>
-      </div>
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-      <div className="mt-4 grid flex-1 grid-cols-3 gap-3">
-        <div
-          className="col-span-2 flex flex-col justify-center rounded-lg border border-hairline p-4"
-          style={{ background: `linear-gradient(135deg, ${project.accent}30, transparent)` }}
-        >
-          <span className="h-3 w-10/12 rounded-full bg-espresso/60" />
-          <span className="mt-2 h-3 w-8/12 rounded-full bg-espresso/35" />
-          <span className="mt-4 h-6 w-24 rounded-full" style={{ background: project.accent }} />
-        </div>
-        <div className="rounded-lg border border-hairline" style={{ background: `${project.accent}22` }} />
-      </div>
-
-      <div className="mt-3 grid grid-cols-3 gap-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded-lg border border-hairline bg-card/70 p-2.5">
-            <div className="h-4 w-4 rounded" style={{ background: `${project.accent}66` }} />
-            <span className="mt-2 block h-1.5 w-4/5 rounded-full bg-espresso/20" />
-            <span className="mt-1 block h-1.5 w-3/5 rounded-full bg-espresso/10" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProjectPreview({ project, alt }) {
-  const [failed, setFailed] = useState(false);
+const ProjectCard = memo(function ProjectCard({ project, alt, viewSite }) {
   const [loaded, setLoaded] = useState(false);
-  const tilt = useTilt(4);
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div
-      ref={tilt.ref}
-      onMouseMove={tilt.onMove}
-      onMouseLeave={tilt.onLeave}
-      className="relative rounded-2xl border border-hairline bg-card p-2 shadow-[0_30px_70px_-45px_rgba(52,45,39,0.6)] transition-[transform,border-color,box-shadow] duration-300 will-change-transform group-hover:border-champagne/50 group-hover:shadow-[0_40px_90px_-45px_rgba(52,45,39,0.55)]"
-    >
-      <div className="flex items-center gap-2 px-2 py-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-sand" />
-        <span className="h-2.5 w-2.5 rounded-full bg-champagne/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-espresso/20" />
-        <div className="ml-3 flex-1 truncate rounded-md border border-hairline bg-cream-2/60 px-3 py-1 text-center font-mono text-[10px] text-mocha">
-          {hostOf(project.url)}
-        </div>
-      </div>
-
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-cream-2/60">
+    <article className="aw-project-card">
+      <div className="aw-project-media">
         {!failed && (
           <img
             src={previewUrl(project.url)}
@@ -77,104 +22,186 @@ function ProjectPreview({ project, alt }) {
             decoding="async"
             width="1400"
             height="875"
+            className={loaded ? "aw-loaded" : ""}
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 group-hover:scale-[1.05] ${
-              loaded ? "opacity-100" : "opacity-0"
-            }`}
           />
         )}
         {(!loaded || failed) && (
-          <div className="absolute inset-0">
-            <Mockup project={project} />
+          <div className="aw-project-fallback" aria-hidden="true">
+            <div>
+              <div className="aw-fake-bar" />
+              <div className="aw-fake-bar" />
+            </div>
+            <span className="aw-fake-brand">{project.name}</span>
+            <div className="aw-fake-bar" style={{ width: "45%" }} />
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>
-    </div>
+      <div className="aw-project-body">
+        <div className="aw-project-tags">
+          <span>{project.category}</span>
+          <span>{hostOf(project.url)}</span>
+          <span>Web</span>
+        </div>
+        <h3 className="aw-project-name">{project.name}</h3>
+        <p className="aw-project-desc">{project.description}</p>
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="aw-project-link"
+        >
+          {viewSite} <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </article>
   );
-}
+});
 
 export default function Projects() {
   const { t, format } = usePreferences();
-  const items = localizeProjects(t);
+  const items = useMemo(() => localizeProjects(t), [t]);
+  const reveal = useReveal(0.05);
+  const outerRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const rangeRef = useRef(1);
+  const maxTranslateRef = useRef(1);
+  const activeRef = useRef(0);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const track = trackRef.current;
+    if (!outer || !track) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    let raf = 0;
+    const measure = () => {
+      rangeRef.current = Math.max(outer.offsetHeight - window.innerHeight, 1);
+      maxTranslateRef.current = Math.max(track.scrollWidth - window.innerWidth, 1);
+    };
+    const paint = () => {
+      raf = 0;
+      if (!window.matchMedia("(min-width: 1081px)").matches) {
+        outer.style.setProperty("--gallery-x", "0px");
+        outer.style.setProperty("--gallery-progress", "0");
+        return;
+      }
+      const progress = clamp(-outer.getBoundingClientRect().top / rangeRef.current, 0, 1);
+      outer.style.setProperty("--gallery-x", `${-progress * maxTranslateRef.current}px`);
+      outer.style.setProperty("--gallery-progress", progress.toFixed(3));
+      const index = Math.round(progress * (items.length - 1));
+      if (index !== activeRef.current) {
+        activeRef.current = index;
+        setActive(index);
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    measure();
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [items.length]);
+
+  const onMobileScroll = useCallback(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const card = viewport.querySelector(".aw-project-card");
+    if (!card) return;
+    const index = clamp(Math.round(viewport.scrollLeft / (card.offsetWidth + 18)), 0, items.length - 1);
+    if (index !== activeRef.current) {
+      activeRef.current = index;
+      setActive(index);
+    }
+  }, [items.length]);
+
+  const goTo = useCallback(
+    (direction) => {
+      const next = clamp(active + direction, 0, items.length - 1);
+      activeRef.current = next;
+      setActive(next);
+      const desktop = window.matchMedia("(min-width: 1081px)").matches;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (desktop && !reduced) {
+        const outer = outerRef.current;
+        if (!outer) return;
+        const ratio = items.length > 1 ? next / (items.length - 1) : 0;
+        window.scrollTo({
+          top: outer.offsetTop + ratio * rangeRef.current,
+          behavior: "smooth",
+        });
+      } else {
+        const viewport = viewportRef.current;
+        const card = viewport?.querySelector(".aw-project-card");
+        if (!viewport || !card) return;
+        viewport.scrollTo({ left: next * (card.offsetWidth + 18), behavior: "smooth" });
+      }
+    },
+    [active, items.length]
+  );
 
   return (
-    <section id="projects" className="relative z-10 px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <SectionHeading
-            index="01"
-            kicker={t.projects.kicker}
-            title={
-              <>
-                {t.projects.titleLead}{" "}
-                <span className="text-serif-italic font-medium text-champagne">{t.projects.titleAccent}</span>
-                {t.projects.titleTail}
-              </>
-            }
-            description={t.projects.description}
-          />
-        </Reveal>
+    <section id="projects" className="aw-projects">
+      <div
+        ref={outerRef}
+        className="aw-gallery-outer"
+        style={{ "--gallery-extra": `${items.length * 46}vh`, "--gallery-progress": 0 }}
+      >
+        <div className="aw-gallery-sticky">
+          <div className="aw-gallery-head">
+            <div ref={reveal.ref} className={reveal.visible ? "aw-reveal aw-in" : "aw-reveal"}>
+              <span className="aw-kicker">{t.projects.kicker}</span>
+              <h2 className="aw-gallery-title">
+                {t.projects.titleLead} <em className="aw-italic">{t.projects.titleAccent}</em>
+              </h2>
+            </div>
+            <div className="aw-gallery-count" aria-hidden="true">
+              <b>{String(active + 1).padStart(2, "0")}</b> / {String(items.length).padStart(2, "0")}
+            </div>
+          </div>
 
-        <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-28 lg:space-y-32">
-          {items.map((project, i) => {
-            const alternate = i % 2 === 1;
-            return (
-              <Reveal key={project.id} delay={40}>
-                <article className="group relative grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-                  <div className={`relative ${alternate ? "lg:order-2" : ""}`}>
-                    <Reveal variant="mask" delay={80}>
-                      <ProjectPreview
-                        project={project}
-                        alt={format(t.projects.previewAlt, { name: project.name, category: project.category })}
-                      />
-                    </Reveal>
-                  </div>
+          <div
+            ref={viewportRef}
+            className="aw-gallery-viewport"
+            onScroll={onMobileScroll}
+            aria-label={t.projects.titleAccent}
+          >
+            <div ref={trackRef} className="aw-gallery-track">
+              {items.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  alt={format(t.projects.previewAlt, { name: project.name, category: project.category })}
+                  viewSite={t.common.viewSite}
+                />
+              ))}
+            </div>
+          </div>
 
-                  <div className={`relative ${alternate ? "lg:order-1" : ""}`}>
-                    <span
-                      className="pointer-events-none absolute -top-10 right-0 select-none before:font-serif before:text-[clamp(3.5rem,14vw,8rem)] before:font-semibold before:leading-none before:text-espresso/[0.06] before:content-[attr(data-number)]"
-                      data-number={project.id}
-                      aria-hidden="true"
-                    />
-                    <div className="relative">
-                      <span
-                        className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold"
-                        style={{
-                          borderColor: `${project.accent}55`,
-                          color: "var(--color-espresso)",
-                          background: `${project.accent}12`,
-                        }}
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: project.accent }} />
-                        {project.category}
-                      </span>
-                      <h3 className="mt-5 text-[clamp(1.6rem,5.4vw,2.75rem)] font-extrabold tracking-tight text-espresso">
-                        {project.name}
-                      </h3>
-                      <p className="mt-4 max-w-md text-sm leading-relaxed text-mocha sm:text-base">
-                        {project.description}
-                      </p>
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link mt-7 inline-flex items-center gap-3 text-sm font-semibold text-espresso"
-                      >
-                        <span className="border-b border-espresso/20 pb-0.5 transition-colors duration-300 group-hover/link:border-champagne group-hover/link:text-champagne">
-                          {t.common.viewSite}
-                        </span>
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline transition-all duration-300 group-hover/link:border-espresso group-hover/link:bg-espresso group-hover/link:text-cream">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+          <div className="aw-gallery-foot">
+            <div className="aw-gallery-progress" aria-hidden="true"><i /></div>
+            <div className="aw-gallery-controls">
+              <button type="button" onClick={() => goTo(-1)} disabled={active === 0} aria-label={t.aqua.projects.prev}>←</button>
+              <button
+                type="button"
+                onClick={() => goTo(1)}
+                disabled={active === items.length - 1}
+                aria-label={t.aqua.projects.next}
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -16,6 +16,8 @@ const uz = {
       services: "Xizmatlar",
       packages: "Tariflar",
       about: "Men haqimda",
+      skills: "Ko'nikmalar",
+      showreel: "Showreel",
       contact: "Aloqa",
     },
     footerDescription:
@@ -487,6 +489,50 @@ const uz = {
       footer: "Rasulweb.uz — Web sayt yaratish",
       none: "—",
     },
+  },
+  aqua: {
+    hero: {
+      eyebrow: "FRONTEND ISHLAB CHIQARUVCHI · O'ZBEKISTON",
+      intro:
+        "Zamonaviy, tezkor va interaktiv veb-saytlar yarataman. React va zamonaviy texnologiyalar bilan biznesingiz uchun raqamli yechimlar ishlab chiqaman.",
+      scroll: "Loyihalarni ko'rish uchun suring",
+      stack: "TEXNOLOGIYALAR",
+      laptop: "RASULWEB — FRONTEND STUDIO",
+    },
+    skills: {
+      kicker: "KO'NIKMALAR",
+      title: "Texnologiyalar",
+      accent: "va ko'nikmalar",
+      description: "Loyihalarda foydalanadigan texnologiyalar va amaliy ko'nikmalar.",
+    },
+    showreel: {
+      kicker: "SHOWREEL",
+      title: "Ishlar",
+      accent: "harakatda",
+      description: "Tanlangan loyihalar va interfeyslarning vizual ko'rinishi.",
+      note: "Video tez orada qo'shiladi",
+      cta: "Loyihalarni ko'rish",
+    },
+    contact: {
+      copy: "Nusxalash",
+      copied: "Nusxalandi",
+      phone: "Telefon",
+      write: "Xabar yozish",
+      formNote: "Shaklni to'ldirgandan so'ng Telegram ochiladi va xabar tayyor bo'ladi — uni siz yuborasiz.",
+    },
+    projects: { prev: "Oldingi loyiha", next: "Keyingi loyiha" },
+    marquee: [
+      "Zamonaviy dizayn",
+      "React",
+      "Responsive",
+      "JavaScript",
+      "Tailwind CSS",
+      "Interaktivlik",
+      "Tezlik",
+      "Supabase",
+      "API integratsiya",
+      "Frontend",
+    ],
   },
 };
 

@@ -16,6 +16,8 @@ const en = {
       services: "Services",
       packages: "Pricing",
       about: "About",
+      skills: "Skills",
+      showreel: "Showreel",
       contact: "Contact",
     },
     footerDescription:
@@ -486,6 +488,50 @@ const en = {
       footer: "Rasulweb.uz — Website Development",
       none: "—",
     },
+  },
+  aqua: {
+    hero: {
+      eyebrow: "FRONTEND DEVELOPER · UZBEKISTAN",
+      intro:
+        "I build modern, fast and interactive websites. Using React and modern web technologies, I create digital solutions for your business.",
+      scroll: "Scroll to explore the projects",
+      stack: "TECHNOLOGIES",
+      laptop: "RASULWEB — FRONTEND STUDIO",
+    },
+    skills: {
+      kicker: "SKILLS",
+      title: "Technologies",
+      accent: "& skills",
+      description: "Technologies and hands-on skills I use across my projects.",
+    },
+    showreel: {
+      kicker: "SHOWREEL",
+      title: "Work",
+      accent: "in motion",
+      description: "A visual overview of selected projects and interfaces.",
+      note: "Video coming soon",
+      cta: "View projects",
+    },
+    contact: {
+      copy: "Copy",
+      copied: "Copied",
+      phone: "Phone",
+      write: "Write a message",
+      formNote: "After submitting, Telegram opens with a ready message — you confirm and send it.",
+    },
+    projects: { prev: "Previous project", next: "Next project" },
+    marquee: [
+      "Modern design",
+      "React",
+      "Responsive",
+      "JavaScript",
+      "Tailwind CSS",
+      "Interactivity",
+      "Performance",
+      "Supabase",
+      "API integration",
+      "Frontend",
+    ],
   },
 };
 

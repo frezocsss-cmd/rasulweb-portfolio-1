@@ -3,6 +3,7 @@ import About from "./components/About";
 import AdditionalServices from "./components/AdditionalServices";
 import Background from "./components/Background";
 import Contact from "./components/Contact";
+import Cursor from "./components/Cursor";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -12,6 +13,8 @@ import PersonalBrand from "./components/PersonalBrand";
 import Process from "./components/Process";
 import Projects from "./components/Projects";
 import Services from "./components/Services";
+import Showreel from "./components/Showreel";
+import Skills from "./components/Skills";
 import TechMarquee from "./components/TechMarquee";
 import { OrderContext } from "./context/order";
 
@@ -52,15 +55,18 @@ export default function App() {
     <OrderProvider>
       <div className="grain relative min-h-screen overflow-x-hidden bg-cream text-espresso">
         <Background />
+        <Cursor />
         <Header />
         <main className="relative z-10">
           <Hero />
           <TechMarquee />
+          <About />
+          <Skills />
           <Projects />
+          <Showreel />
           <Services />
           <Packages />
           <AdditionalServices />
-          <About />
           <Process />
           <Faq />
           <PersonalBrand />

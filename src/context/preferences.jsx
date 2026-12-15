@@ -55,7 +55,7 @@ export function PreferencesProvider({ children }) {
     root.style.colorScheme = theme;
     writeStorage(THEME_KEY, theme);
 
-    setMeta('meta[name="theme-color"]', theme === "dark" ? "#12100e" : "#F7F4ED");
+    setMeta('meta[name="theme-color"]', theme === "dark" ? "#141b1b" : "#F8F6F1");
 
     if (firstThemeRun.current) {
       firstThemeRun.current = false;
