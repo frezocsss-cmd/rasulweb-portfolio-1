@@ -53,7 +53,7 @@ function OrderProvider({ children }) {
 export default function App() {
   return (
     <OrderProvider>
-      <div className="grain relative min-h-screen overflow-x-hidden bg-cream text-espresso">
+      <div className="grain relative min-h-screen overflow-x-clip bg-cream text-espresso">
         <Background />
         <Cursor />
         <Header />

@@ -121,6 +121,7 @@ html.theme-transition *::after {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
   body {
     background-color: var(--color-cream);
@@ -128,7 +129,7 @@ html.theme-transition *::after {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition:
       background-color 0.45s ease,
       color 0.45s ease;

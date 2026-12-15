@@ -201,6 +201,12 @@ export const TechIcon = ({ name, className = "w-6 h-6" }) => {
           <ellipse cx="24" cy="24" rx="19" ry="7.6" transform="rotate(120 24 24)" />
         </svg>
       );
+    case "Tailwind CSS":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="#38bdf8">
+          <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98.99 2.1 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.16 14.5 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98.99 2.1 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.16 9.5 12 7 12z" />
+        </svg>
+      );
     case "REST APIs":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="#ff003c" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">

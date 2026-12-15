@@ -14,12 +14,12 @@ export const site = {
 
 export const navLinks = [
   { href: "#home", key: "home" },
-  { href: "#projects", key: "projects" },
   { href: "#about", key: "about" },
   { href: "#skills", key: "skills" },
+  { href: "#projects", key: "projects" },
+  { href: "#showreel", key: "showreel" },
   { href: "#services", key: "services" },
   { href: "#packages", key: "packages" },
-  { href: "#showreel", key: "showreel" },
   { href: "#contact", key: "contact" },
 ];
 

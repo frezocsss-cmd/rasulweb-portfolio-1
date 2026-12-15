@@ -136,8 +136,9 @@ export default function Projects() {
         const outer = outerRef.current;
         if (!outer) return;
         const ratio = items.length > 1 ? next / (items.length - 1) : 0;
+        const top = outer.getBoundingClientRect().top + window.scrollY;
         window.scrollTo({
-          top: outer.offsetTop + ratio * rangeRef.current,
+          top: top + ratio * rangeRef.current,
           behavior: "smooth",
         });
       } else {
@@ -173,6 +174,7 @@ export default function Projects() {
           <div
             ref={viewportRef}
             className="aw-gallery-viewport"
+            role="region"
             onScroll={onMobileScroll}
             aria-label={t.projects.titleAccent}
           >

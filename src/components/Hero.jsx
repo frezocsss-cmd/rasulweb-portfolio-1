@@ -34,6 +34,8 @@ function Laptop({ label }) {
         </div>
         <div className="aw-laptop-base" />
       </div>
+      <span className="aw-float-card one" aria-hidden="true">UI / UX</span>
+      <span className="aw-float-card two" aria-hidden="true">React · 2026</span>
     </div>
   );
 }
@@ -46,18 +48,23 @@ export default function Hero() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      section.style.setProperty("--hero-p", "0");
+      return;
+    }
 
+    const desktopMq = window.matchMedia("(min-width: 1081px)");
     let raf = 0;
     const update = () => {
       raf = 0;
-      if (!window.matchMedia("(min-width: 1081px)").matches) {
-        section.style.setProperty("--hero-p", "0");
-        return;
+      let progress;
+      if (desktopMq.matches) {
+        const total = Math.max(section.offsetHeight - window.innerHeight, 1);
+        progress = clamp(-section.getBoundingClientRect().top / total, 0, 1);
+      } else {
+        progress = clamp(window.scrollY / Math.max(window.innerHeight, 1), 0, 1);
       }
-      const total = Math.max(section.offsetHeight - window.innerHeight, 1);
-      const progress = clamp(-section.getBoundingClientRect().top / total, 0, 1);
-      section.style.setProperty("--hero-p", progress.toFixed(3));
+      section.style.setProperty("--hero-p", progress.toFixed(4));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -78,21 +85,14 @@ export default function Hero() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const orbs = Array.from(section.querySelectorAll("[data-parallax]"));
-    const laptop = section.querySelector("[data-laptop]");
-    const glow = section.querySelector(".aw-hero-glow");
     let raf = 0;
     let x = 0;
     let y = 0;
 
     const paint = () => {
       raf = 0;
-      orbs.forEach((orb) => {
-        const factor = Number(orb.dataset.parallax) * 260;
-        orb.style.translate = `${x * factor}px ${y * factor}px`;
-      });
-      if (laptop) laptop.style.marginLeft = `${x * -18}px`;
-      if (glow) glow.style.translate = `${x * 60}px ${y * 40}px`;
+      section.style.setProperty("--mx", x.toFixed(4));
+      section.style.setProperty("--my", y.toFixed(4));
     };
     const onMove = (event) => {
       x = event.clientX / window.innerWidth - 0.5;
@@ -103,6 +103,8 @@ export default function Hero() {
     return () => {
       window.removeEventListener("mousemove", onMove);
       if (raf) cancelAnimationFrame(raf);
+      section.style.removeProperty("--mx");
+      section.style.removeProperty("--my");
     };
   }, []);
 
@@ -113,7 +115,6 @@ export default function Hero() {
       id="home"
       ref={sectionRef}
       className="aw-hero"
-      style={{ height: "calc(100vh + 85vh)" }}
     >
       <div className="aw-hero-pin">
         <div className="aw-container aw-hero-grid">
