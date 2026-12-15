@@ -3,6 +3,7 @@ export const site = {
   brandAccent: "web",
   url: "https://www.rasulweb.uz/",
   telegram: "https://t.me/rasulweb_uz",
+  telegramUsername: "rasulweb_uz",
   telegramChannel: "https://t.me/devbyrasul",
   orderUsername: "rasulwebuz",
   orderTelegram: "https://t.me/rasulwebuz",

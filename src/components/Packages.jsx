@@ -9,7 +9,7 @@ import Reveal from "./Reveal";
 function PlanCard({ plan, index, t, format }) {
   const href = telegramOrderLink(
     buildMonthlyPlanMessage(plan, t.packages.message),
-    site.orderUsername
+    site.telegramUsername
   );
 
   return (
@@ -220,7 +220,7 @@ export default function Packages() {
                 <p className="aw-panel-note">{t.packages.note}</p>
               </div>
               <a
-                href={site.orderTelegram}
+                href={site.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="aw-btn aw-btn-aqua"
